@@ -127,7 +127,7 @@ window.seek=t=>{
  // 35% OFF
  [[pOFF,12,0],[p35,12.5,h35]].forEach(([g,a,y0])=>{g.visible=t>a-.42;g.position.set(0,0,2.35);g.userData.L.forEach((m,i)=>{const q=P(t,a-.4+i*.05,.4);const b=a+i*.05;m.position.y=y0+mix(15,0,q*q);const u=imp(t,b,.24);m.scale.set(1+u*.5,1-u,1);m.rotation.z=imp(t,b,.08)*(i-1)})});
  // papeles
- pp.forEach((p,i)=>{const yy=((p.y-t*p.v)%10+10)%10,lim=Math.sqrt(Math.max(0,45-(yy-GC)**2)),r=Math.min(p.r,lim);O.position.set(Math.cos(p.a+t*.13)*r,yy+.05,Math.sin(p.a+t*.13)*r);O.rotation.set(t*p.w*.5+i,t*1.3+i,p.w);O.scale.setScalar(p.s);O.updateMatrix();pM.setMatrixAt(i,O.matrix)});pM.instanceMatrix.needsUpdate=true;
+ pp.forEach((p,i)=>{const yy=((p.y-t*p.v)%10+10)%10,lim=Math.sqrt(Math.max(0,45-(yy-GC)**2)),r=Math.min(p.r,lim);O.position.set(Math.cos(p.a+t*.13)*r,yy+.05,Math.sin(p.a+t*.13)*r);O.rotation.set(t*p.w*.5+i,t*1.3+i,p.w);O.scale.setScalar(window.LIMPIO&&yy>7.3?.0001:p.s);O.updateMatrix();pM.setMatrixAt(i,O.matrix)});pM.instanceMatrix.needsUpdate=true;
  bb.forEach((p,i)=>{const u=t-p.b[0];if(u<0||u>2.6){O.scale.setScalar(.0001)}else{const e=(1-Math.exp(-1.6*u))/1.6;O.position.set(p.b[1]+p.vx*e*1.5,Math.max(.06,p.b[2]+p.vy*e*1.5-2.6*u*u),p.b[3]+p.vz*e*1.5);const d=Math.hypot(O.position.x,O.position.y-GC,O.position.z);if(d>6.9){O.position.y-=GC;O.position.multiplyScalar(6.9/d);O.position.y+=GC}O.rotation.set(u*p.w,u*p.w*.7+i,i);O.scale.setScalar(1-P(u,2,.6)+.0001)}O.updateMatrix();bM.setMatrixAt(i,O.matrix)});bM.instanceMatrix.needsUpdate=true;
  // cámara
  const[,d,ly,al,gi]=window.CAM||kc(t);const sh=[[3,.16],[12,.2],[12.5,.24],[16,.12]].reduce((a,[q,A])=>a+imp(t,q,A),0);cam.position.set(Math.sin(gi)*d,ly+al+sh,Math.cos(gi)*d);cam.lookAt(0,ly+sh*.6,0);cam.updateMatrixWorld();cam.updateProjectionMatrix();
