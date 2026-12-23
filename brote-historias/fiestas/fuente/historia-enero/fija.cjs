@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+__dirname+'/hist.html');await p.evaluate(()=>window.ready);
+await p.evaluate(()=>{cuadro(12.35);window.CAM=[0,37.6,3.2,1.4,.02];window.ESTK=0;window.LIMPIO=1;seek(19.85);const t=[...document.querySelectorAll('#tx>*')];t[1].style.top='1318px';t[3].style.top='1456px';t[4].style.top='1612px'});
+await p.screenshot({path:'/home/user/appDespedida/brote-historias/fiestas/historia-fiestas-enero.png'});await b.close()})()
