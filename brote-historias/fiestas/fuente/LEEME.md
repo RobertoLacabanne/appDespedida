@@ -1,0 +1,1 @@
+Fuentes del corto de fiestas. `npm i three esbuild playwright`, copiar `../../brote-logo.png` acá, compilar `main.js` a `b.js` y `main-s.js` a `s.js` con esbuild (`--bundle --format=iife`), después `node render.cjs`, `node piezas.cjs` y `python3 audio.py`.
